@@ -142,6 +142,11 @@ a.a_btn{line-height:1.5em;display:inline-block;text-align:center;background:hsl(
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script> --> </div>
     <h2 class="section-title">Tigoals Live</h2>
+       <iframe id="score808frame" class="embed-frame" loading="lazy"
+        title="Football highlights and match information"
+        src="https://cdn.candil.eu.org/p/score-matchday.html"
+        scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
 <div class="score-feed" itemscope itemtype="http://schema.org/Blog"></div>
 <div class="loadmore-wrap">
   <button class="loadmore-btn">Load More</button>
@@ -229,6 +234,13 @@ a.a_btn{line-height:1.5em;display:inline-block;text-align:center;background:hsl(
 </footer>
 
 <script>
+window.addEventListener("message", function(e) {
+    if (e.origin !== "https://cdn.candil.eu.org") return;
+    const iframe = document.getElementById("score808frame");
+    if (e.data && e.data.height) {
+      iframe.style.height = e.data.height + "px";
+    }
+  });
   document.getElementById("navToggle")?.addEventListener("click", () => {
     document.getElementById("navLinks")?.classList.toggle("open");
   });
